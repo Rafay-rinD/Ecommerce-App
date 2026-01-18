@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - AdminPro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div id="sidebar-container"></div>
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Categories</h1>
+                <button class="btn btn-sm" onclick="openModal()">+ Add Category</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Product Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                <td colspan="4" style="text-align: center;">
+                  <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyN3VreHppNzd3Nno3em01NnR0OWFoNzZ3cHI2NGY4NDU2OGZwcTdhOCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/L05HgB2h6qICDs5Sms/200.gif"/>
+                </td>
+              </tr>
+                        <!-- Data here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Category</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="modal-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label class="form-label">Category Name</label>
+                    <input type="text" class="form-input" id="cat-name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Count (Demo)</label>
+                    <input type="number" class="form-input" id="cat-count" required value="0">
+                </div>
+                <button type="submit" class="btn" id="saveBtn" onclick="addNewData()">Save</button>
+                <button type="button" class="btn" id="updateBtn" style="display: none;" onclick="updateData()">Update</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.6.0/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+        apiKey: "AIzaSyDpfWXG2kKaJ_Ysd9QLtuacAdA_-aLJYh0",
+        authDomain: "e-com-app-9f856.firebaseapp.com",
+        projectId: "e-com-app-9f856",
+        storageBucket: "e-com-app-9f856.firebasestorage.app",
+        messagingSenderId: "408580905106",
+        appId: "1:408580905106:web:b053b2421e6b8c17046e4b",
+        measurementId: "G-SC24NQGGT3"
+};
+firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="script.js"></script>
+    <script src="category.js"></script>
+</body>
+</html>
